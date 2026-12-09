@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Overview — LapTopHub Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-tint': '#EFF6FF',
+        'on-primary-tint': '#1D4ED8',
+        'navy': '#0F172A',
+        'on-navy': '#FFFFFF',
+        'navy-subtle': '#1E293B',
+        'on-navy-subtle': '#F8FAFC',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#0F172A',
+        'muted': '#475569',
+        'border': '#CBD5E1',
+        'border-subtle': '#E2E8F0',
+        'success': '#12883E',
+        'success-text': '#166534',
+        'success-bg': '#DCFCE7',
+        'on-success-bg': '#166534',
+        'warning-text': '#92400E',
+        'warning-bg': '#FFFBEB',
+        'on-warning-bg': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FEF2F2',
+        'on-error-bg': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'control': '8px',
+        'card': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Dark Navy Admin Sidebar -->
+  <aside class="w-[248px] bg-navy text-on-navy min-h-[1024px] flex flex-col shrink-0 border-r border-navy-subtle" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="px-lg py-lg border-b border-navy-subtle flex items-center gap-sm">
+      <span class="w-[32px] h-[32px] rounded-control bg-primary flex items-center justify-center text-on-primary">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">laptop_mac</span>
+      </span>
+      <span class="font-headline text-title-md font-bold bg-surface px-sm py-xs rounded-sm"><span class="text-navy">LapTop</span><span class="text-primary">Hub</span></span>
+      <span class="text-label-sm font-normal text-on-navy-subtle/70">Admin</span>
+    </div>
+
+    <nav aria-label="Admin navigation" class="flex-1 px-md py-lg flex flex-col gap-xs text-body-md">
+      <a href="#overview" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-control bg-primary text-on-primary font-medium"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>Overview</a>
+      <a href="#products" class="flex items-center gap-md px-md py-sm rounded-control text-on-navy-subtle/80 hover:bg-navy-subtle"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">laptop_chromebook</span>Products</a>
+      <a href="#brands" class="flex items-center gap-md px-md py-sm rounded-control text-on-navy-subtle/80 hover:bg-navy-subtle"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">sell</span>Brands</a>
+      <a href="#inventory" class="flex items-center gap-md px-md py-sm rounded-control text-on-navy-subtle/80 hover:bg-navy-subtle"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>Inventory</a>
+      <a href="#serials" class="flex items-center gap-md px-md py-sm rounded-control text-on-navy-subtle/80 hover:bg-navy-subtle"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>Serial Numbers</a>
+      <a href="#movements" class="flex items-center gap-md px-md py-sm rounded-control text-on-navy-subtle/80 hover:bg-navy-subtle"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">swap_horiz</span>Stock Movements</a>
+      <a href="#orders" class="flex items-center gap-md px-md py-sm rounded-control text-on-navy-subtle/80 hover:bg-navy-subtle"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>Orders</a>
+      <a href="#deliveries" class="flex items-center gap-md px-md py-sm rounded-control text-on-navy-subtle/80 hover:bg-navy-subtle"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>Deliveries</a>
+      <a href="#charges" class="flex items-center gap-md px-md py-sm rounded-control text-on-navy-subtle/80 hover:bg-navy-subtle"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>Delivery Charges</a>
+      <a href="#customers" class="flex items-center gap-md px-md py-sm rounded-control text-on-navy-subtle/80 hover:bg-navy-subtle"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>Customers</a>
+      <a href="#staff" class="flex items-center gap-md px-md py-sm rounded-control text-on-navy-subtle/80 hover:bg-navy-subtle"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>Staff</a>
+      <a href="#returns" class="flex items-center gap-md px-md py-sm rounded-control text-on-navy-subtle/80 hover:bg-navy-subtle"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment_return</span>Returns &amp; Refunds</a>
+      <a href="#reports" class="flex items-center gap-md px-md py-sm rounded-control text-on-navy-subtle/80 hover:bg-navy-subtle"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>Reports</a>
+      <a href="#audit" class="flex items-center gap-md px-md py-sm rounded-control text-on-navy-subtle/80 hover:bg-navy-subtle"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>Audit Logs</a>
+      <a href="#settings" class="flex items-center gap-md px-md py-sm rounded-control text-on-navy-subtle/80 hover:bg-navy-subtle"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>Settings &amp; Security</a>
+    </nav>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Topbar -->
+    <header class="bg-surface border-b border-border-subtle px-2xl py-md flex items-center justify-between">
+      <div class="flex items-center gap-sm text-body-md text-muted">
+        <span>Admin</span>
+        <span aria-hidden="true">/</span>
+        <span class="text-navy font-medium">Overview</span>
+      </div>
+      <div class="flex items-center gap-md">
+        <select aria-label="Date range" class="min-h-[40px] rounded-control border border-border bg-surface text-navy text-body-md px-md">
+          <option>Last 30 days (Illustrative)</option>
+          <option>Last 7 days</option>
+          <option>This month</option>
+        </select>
+        <div class="flex items-center gap-sm pl-md border-l border-border-subtle">
+          <span class="w-[32px] h-[32px] rounded-full bg-navy text-on-navy text-label-sm flex items-center justify-center font-semibold">NS</span>
+          <span class="font-label text-label-md text-navy">Nimal Silva</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-2xl flex flex-col gap-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="font-headline text-headline-lg text-navy">Operations Overview</h1>
+          <p class="text-body-md text-muted mt-xs">Illustrative store metrics across orders, inventory reservations, and returns.</p>
+        </div>
+      </div>
+
+      <!-- 4x2 KPI Grid -->
+      <section class="grid grid-cols-4 gap-lg">
+        <article class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-xs">
+          <span class="text-label-md text-muted">Total Revenue (COD)</span>
+          <p class="font-headline text-headline-md text-navy tabular-nums">Rs. 18,450,000</p>
+          <span class="text-label-sm text-success-text">+12.4% vs prior 30 days</span>
+        </article>
+        <article class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-xs">
+          <span class="text-label-md text-muted">Total Orders</span>
+          <p class="font-headline text-headline-md text-navy tabular-nums">46</p>
+          <span class="text-label-sm text-warning-text">9 pending confirmation</span>
+        </article>
+        <article class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-xs">
+          <span class="text-label-md text-muted">Available / Reserved Stock</span>
+          <p class="font-headline text-headline-md text-navy tabular-nums">142 <span class="text-body-md text-muted font-normal">/ 14 reserved</span></p>
+          <span class="text-label-sm text-error">4 low-stock products</span>
+        </article>
+        <article class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-xs">
+          <span class="text-label-md text-muted">Pending Returns</span>
+          <p class="font-headline text-headline-md text-navy tabular-nums">3</p>
+          <span class="text-label-sm text-muted">2 awaiting inspection</span>
+        </article>
+      </section>
+
+      <!-- Chart & Low Stock Split -->
+      <div class="grid grid-cols-12 gap-xl">
+        <section class="col-span-8 bg-surface border border-border-subtle rounded-card p-xl flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-navy">Weekly Revenue Trend (LKR)</h2>
+            <span class="text-label-sm text-muted">Illustrative data</span>
+          </div>
+          <div class="h-[220px] w-full flex items-end gap-lg pt-lg pb-sm border-b border-border-subtle">
+            <div class="flex-1 flex flex-col items-center gap-xs"><div class="w-full bg-primary/20 rounded-t-sm h-[88px]"></div><span class="text-label-sm text-muted">W1</span></div>
+            <div class="flex-1 flex flex-col items-center gap-xs"><div class="w-full bg-primary/40 rounded-t-sm h-[124px]"></div><span class="text-label-sm text-muted">W2</span></div>
+            <div class="flex-1 flex flex-col items-center gap-xs"><div class="w-full bg-primary/70 rounded-t-sm h-[156px]"></div><span class="text-label-sm text-muted">W3</span></div>
+            <div class="flex-1 flex flex-col items-center gap-xs"><div class="w-full bg-primary rounded-t-sm h-[184px]"></div><span class="text-label-sm text-muted">W4</span></div>
+          </div>
+        </section>
+
+        <section class="col-span-4 bg-surface border border-border-subtle rounded-card p-xl flex flex-col gap-md">
+          <h2 class="font-title text-title-md text-navy">Low-Stock Alerts</h2>
+          <ul class="divide-y divide-border-subtle text-body-md">
+            <li class="py-sm flex items-center justify-between">
+              <span class="text-navy font-medium">HP Pavilion 15</span>
+              <span class="px-sm py-xs rounded-full bg-warning-bg text-on-warning-bg text-label-sm tabular-nums">2 left</span>
+            </li>
+            <li class="py-sm flex items-center justify-between">
+              <span class="text-navy font-medium">ASUS TUF Gaming A15</span>
+              <span class="px-sm py-xs rounded-full bg-error-bg text-on-error-bg text-label-sm tabular-nums">0 left</span>
+            </li>
+            <li class="py-sm flex items-center justify-between">
+              <span class="text-navy font-medium">Dell XPS 13 9340</span>
+              <span class="px-sm py-xs rounded-full bg-warning-bg text-on-warning-bg text-label-sm tabular-nums">3 left</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- Recent Orders Table -->
+      <section class="bg-surface border border-border-subtle rounded-card p-xl flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-navy">Recent Orders</h2>
+          <a href="#orders" class="font-label text-label-md text-primary hover:underline">View all orders</a>
+        </div>
+        <div class="overflow-x-auto border border-border-subtle rounded-control">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-subtle border-b border-border-subtle text-label-md text-navy">
+              <tr>
+                <th scope="col" class="px-lg py-md">Order Ref</th>
+                <th scope="col" class="px-lg py-md">Customer</th>
+                <th scope="col" class="px-lg py-md">District</th>
+                <th scope="col" class="px-lg py-md">Status</th>
+                <th scope="col" class="px-lg py-md text-right">COD Total</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border-subtle text-body-md">
+              <tr>
+                <td class="px-lg py-md text-primary font-medium tabular-nums">LTH-2026-0419</td>
+                <td class="px-lg py-md text-navy">Kasun Perera</td>
+                <td class="px-lg py-md text-muted">Colombo</td>
+                <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-warning-bg text-on-warning-bg text-label-sm">Pending</span></td>
+                <td class="px-lg py-md text-right text-navy font-medium tabular-nums">Rs. 734,250</td>
+              </tr>
+              <tr>
+                <td class="px-lg py-md text-primary font-medium tabular-nums">LTH-2026-0418</td>
+                <td class="px-lg py-md text-navy">Dilini Jayawardena</td>
+                <td class="px-lg py-md text-muted">Kandy</td>
+                <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-success-bg text-on-success-bg text-label-sm">Out for delivery</span></td>
+                <td class="px-lg py-md text-right text-navy font-medium tabular-nums">Rs. 399,200</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+
+</body></html>

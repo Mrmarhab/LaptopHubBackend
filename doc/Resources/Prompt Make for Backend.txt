@@ -1,0 +1,1070 @@
+laptophub-backend/
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
+├── .mvn/
+│   └── wrapper/
+│
+├── docs/
+│   ├── architecture/
+│   ├── database/
+│   ├── api/
+│   └── requirements/
+│
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/
+│   │   │       └── laptophub/
+│   │   │           │
+│   │   │           ├── LaptopHubApplication.java
+│   │   │           │
+│   │   │           ├── config/
+│   │   │           ├── security/
+│   │   │           ├── common/
+│   │   │           ├── exception/
+│   │   │           │
+│   │   │           ├── auth/
+│   │   │           ├── user/
+│   │   │           ├── address/
+│   │   │           ├── product/
+│   │   │           ├── category/
+│   │   │           ├── brand/
+│   │   │           ├── inventory/
+│   │   │           ├── cart/
+│   │   │           ├── order/
+│   │   │           ├── payment/
+│   │   │           ├── delivery/
+│   │   │           ├── review/
+│   │   │           ├── notification/
+│   │   │           ├── warranty/
+│   │   │           ├── returns/
+│   │   │           ├── invoice/
+│   │   │           ├── report/
+│   │   │           └── audit/
+│   │   │
+│   │   └── resources/
+│   │       ├── db/
+│   │       │   └── migration/
+│   │       ├── templates/
+│   │       ├── application.yml
+│   │       ├── application-local.yml
+│   │       ├── application-dev.yml
+│   │       └── application-prod.yml
+│   │
+│   └── test/
+│       ├── java/
+│       │   └── com/laptophub/
+│       └── resources/
+│           └── application-test.yml
+│
+├── postman/
+├── scripts/
+├── .env.example
+├── .gitignore
+├── .dockerignore
+├── Dockerfile
+├── docker-compose.yml
+├── pom.xml
+├── mvnw
+├── mvnw.cmd
+└── README.md
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+config/
+├── CorsConfig.java
+├── OpenApiConfig.java
+├── JpaConfig.java
+├── JacksonConfig.java
+└── AsyncConfig.java
+
+
+security/
+security/
+├── SecurityConfig.java
+├── JwtAuthenticationFilter.java
+├── JwtService.java
+├── CustomUserDetails.java
+├── CustomUserDetailsService.java
+├── CustomAuthenticationEntryPoint.java
+└── CustomAccessDeniedHandler.java
+
+
+common/
+common/
+├── dto/
+│   ├── ApiResponse.java
+│   └── PageResponse.java
+├── entity/
+│   └── BaseEntity.java
+├── validation/
+├── constants/
+└── util/
+
+
+exception/
+exception/
+├── GlobalExceptionHandler.java
+├── ResourceNotFoundException.java
+├── BusinessException.java
+├── DuplicateResourceException.java
+├── ForbiddenException.java
+├── ConflictException.java
+└── ErrorResponse.java
+
+
+3. Business module structure
+Each business module follows its own layered architecture.
+module/
+├── api/
+├── controller/
+├── service/
+├── repository/
+├── entity/
+├── dto/
+│   ├── request/
+│   └── response/
+├── mapper/
+├── enums/
+├── event/
+├── exception/
+└── package-info.java
+
+
+Not every module needs every folder. Create folders only when required.
+4. Business modules
+Module 01 — Authentication
+auth/
+├── controller/
+│   └── AuthController.java
+├── service/
+│   └── AuthService.java
+├── entity/
+│   ├── RefreshToken.java
+│   └── PasswordResetToken.java
+├── repository/
+│   ├── RefreshTokenRepository.java
+│   └── PasswordResetTokenRepository.java
+└── dto/
+    ├── request/
+    │   ├── RegisterRequest.java
+    │   ├── LoginRequest.java
+    │   ├── RefreshTokenRequest.java
+    │   ├── ForgotPasswordRequest.java
+    │   └── ResetPasswordRequest.java
+    └── response/
+        └── AuthResponse.java
+
+
+Module 02 — User Management
+user/
+├── api/
+│   └── UserModuleApi.java
+├── controller/
+│   ├── UserController.java
+│   └── AdminUserController.java
+├── service/
+│   └── UserService.java
+├── repository/
+│   ├── UserRepository.java
+│   └── RoleRepository.java
+├── entity/
+│   ├── User.java
+│   └── Role.java
+├── dto/
+├── mapper/
+│   └── UserMapper.java
+└── enums/
+    ├── RoleType.java
+    └── UserStatus.java
+
+
+Module 03 — Address Management
+address/
+├── api/
+│   └── AddressModuleApi.java
+├── controller/
+│   └── AddressController.java
+├── service/
+│   └── AddressService.java
+├── repository/
+│   └── AddressRepository.java
+├── entity/
+│   └── Address.java
+├── dto/
+└── mapper/
+
+
+Module 04 — Product Management
+product/
+├── api/
+│   └── ProductModuleApi.java
+├── controller/
+│   ├── ProductController.java
+│   └── AdminProductController.java
+├── service/
+│   ├── ProductService.java
+│   ├── ProductSearchService.java
+│   └── ProductImageService.java
+├── repository/
+│   ├── ProductRepository.java
+│   ├── ProductImageRepository.java
+│   └── ProductSpecificationRepository.java
+├── entity/
+│   ├── Product.java
+│   ├── ProductImage.java
+│   └── ProductSpecification.java
+├── specification/
+│   └── ProductSearchSpecification.java
+├── dto/
+├── mapper/
+└── enums/
+
+
+Module 05 — Category Management
+category/
+├── api/
+├── controller/
+│   └── CategoryController.java
+├── service/
+│   └── CategoryService.java
+├── repository/
+│   └── CategoryRepository.java
+├── entity/
+│   └── Category.java
+├── dto/
+└── mapper/
+
+
+Module 06 — Brand Management
+brand/
+├── api/
+├── controller/
+│   └── BrandController.java
+├── service/
+│   └── BrandService.java
+├── repository/
+│   └── BrandRepository.java
+├── entity/
+│   └── Brand.java
+├── dto/
+└── mapper/
+
+
+Module 07 — Inventory Management
+inventory/
+├── api/
+│   └── InventoryModuleApi.java
+├── controller/
+│   └── InventoryController.java
+├── service/
+│   ├── InventoryService.java
+│   └── StockReservationService.java
+├── repository/
+│   ├── InventoryRepository.java
+│   └── InventoryTransactionRepository.java
+├── entity/
+│   ├── Inventory.java
+│   └── InventoryTransaction.java
+├── dto/
+├── mapper/
+├── event/
+│   └── LowStockEvent.java
+└── enums/
+    └── StockTransactionType.java
+
+
+Module 08 — Shopping Cart
+cart/
+├── api/
+│   └── CartModuleApi.java
+├── controller/
+│   └── CartController.java
+├── service/
+│   └── CartService.java
+├── repository/
+│   ├── CartRepository.java
+│   └── CartItemRepository.java
+├── entity/
+│   ├── Cart.java
+│   └── CartItem.java
+├── dto/
+└── mapper/
+
+
+Module 09 — Order Management
+order/
+├── api/
+│   └── OrderModuleApi.java
+├── controller/
+│   ├── OrderController.java
+│   └── AdminOrderController.java
+├── service/
+│   ├── OrderService.java
+│   ├── CheckoutService.java
+│   ├── OrderCancellationService.java
+│   └── OrderStatusService.java
+├── repository/
+│   ├── OrderRepository.java
+│   ├── OrderItemRepository.java
+│   └── OrderStatusHistoryRepository.java
+├── entity/
+│   ├── Order.java
+│   ├── OrderItem.java
+│   ├── OrderAddressSnapshot.java
+│   └── OrderStatusHistory.java
+├── dto/
+├── mapper/
+├── event/
+│   ├── OrderPlacedEvent.java
+│   ├── OrderCancelledEvent.java
+│   └── OrderStatusChangedEvent.java
+└── enums/
+    └── OrderStatus.java
+
+
+Module 10 — COD Payment Management
+payment/
+├── api/
+│   └── PaymentModuleApi.java
+├── controller/
+│   └── PaymentController.java
+├── service/
+│   ├── PaymentService.java
+│   └── CodPaymentService.java
+├── repository/
+│   └── PaymentRepository.java
+├── entity/
+│   └── Payment.java
+├── dto/
+├── mapper/
+├── event/
+│   └── PaymentCollectedEvent.java
+└── enums/
+    ├── PaymentMethod.java
+    └── PaymentStatus.java
+
+
+Module 11 — Delivery Management
+delivery/
+├── api/
+│   └── DeliveryModuleApi.java
+├── controller/
+│   ├── DeliveryController.java
+│   └── AdminDeliveryController.java
+├── service/
+│   ├── DeliveryService.java
+│   ├── DeliveryFeeService.java
+│   ├── DeliveryTrackingService.java
+│   └── DeliveryAssignmentService.java
+├── repository/
+│   ├── DeliveryRepository.java
+│   ├── DeliveryTrackingRepository.java
+│   └── DeliveryZoneRepository.java
+├── entity/
+│   ├── Delivery.java
+│   ├── DeliveryTracking.java
+│   └── DeliveryZone.java
+├── dto/
+├── mapper/
+├── event/
+│   ├── DeliveryCompletedEvent.java
+│   └── DeliveryFailedEvent.java
+└── enums/
+    └── DeliveryStatus.java
+
+
+Module 12 — Reviews and Ratings
+review/
+├── controller/
+│   └── ReviewController.java
+├── service/
+│   └── ReviewService.java
+├── repository/
+│   └── ReviewRepository.java
+├── entity/
+│   └── Review.java
+├── dto/
+├── mapper/
+└── enums/
+    └── ReviewStatus.java
+
+
+Module 13 — Notifications
+notification/
+├── api/
+├── controller/
+│   └── NotificationController.java
+├── service/
+│   ├── NotificationService.java
+│   └── EmailNotificationService.java
+├── repository/
+│   └── NotificationRepository.java
+├── entity/
+│   └── Notification.java
+├── listener/
+│   ├── OrderEventListener.java
+│   ├── InventoryEventListener.java
+│   └── DeliveryEventListener.java
+├── provider/
+│   └── EmailProvider.java
+├── dto/
+└── enums/
+    ├── NotificationType.java
+    ├── NotificationChannel.java
+    └── NotificationStatus.java
+
+
+Module 14 — Warranty Management
+warranty/
+├── controller/
+│   └── WarrantyController.java
+├── service/
+│   └── WarrantyService.java
+├── repository/
+│   ├── WarrantyRepository.java
+│   └── WarrantyClaimRepository.java
+├── entity/
+│   ├── Warranty.java
+│   └── WarrantyClaim.java
+├── dto/
+├── mapper/
+└── enums/
+    └── WarrantyClaimStatus.java
+
+
+Module 15 — Return and Refund Management
+returns/
+├── controller/
+│   └── ReturnController.java
+├── service/
+│   ├── ReturnService.java
+│   └── RefundService.java
+├── repository/
+│   ├── ReturnRepository.java
+│   └── RefundRepository.java
+├── entity/
+│   ├── ReturnRequest.java
+│   ├── ReturnItem.java
+│   └── Refund.java
+├── dto/
+├── mapper/
+└── enums/
+    ├── ReturnStatus.java
+    └── RefundStatus.java
+
+
+Module 16 — Invoice Management
+invoice/
+├── controller/
+│   └── InvoiceController.java
+├── service/
+│   ├── InvoiceService.java
+│   └── InvoicePdfService.java
+├── repository/
+│   └── InvoiceRepository.java
+├── entity/
+│   └── Invoice.java
+├── dto/
+└── mapper/
+
+
+Module 17 — Dashboard and Reports
+report/
+├── controller/
+│   ├── DashboardController.java
+│   └── ReportController.java
+├── service/
+│   ├── DashboardService.java
+│   ├── SalesReportService.java
+│   ├── OrderReportService.java
+│   ├── InventoryReportService.java
+│   └── DeliveryReportService.java
+├── repository/
+│   └── ReportQueryRepository.java
+├── projection/
+└── dto/
+
+
+Module 18 — Audit Management
+audit/
+├── api/
+│   └── AuditModuleApi.java
+├── controller/
+│   └── AuditLogController.java
+├── service/
+│   └── AuditService.java
+├── repository/
+│   └── AuditLogRepository.java
+├── entity/
+│   └── AuditLog.java
+├── dto/
+├── listener/
+└── enums/
+    └── AuditAction.java
+
+
+5. Database migration structure
+resources/db/migration/
+├── V1__create_users_and_roles.sql
+├── V2__create_user_addresses.sql
+├── V3__create_categories_and_brands.sql
+├── V4__create_products.sql
+├── V5__create_product_images_and_specs.sql
+├── V6__create_inventory.sql
+├── V7__create_carts.sql
+├── V8__create_delivery_zones.sql
+├── V9__create_orders.sql
+├── V10__create_payments.sql
+├── V11__create_deliveries.sql
+├── V12__create_reviews.sql
+├── V13__create_notifications.sql
+├── V14__create_audit_logs.sql
+├── V15__create_warranties.sql
+├── V16__create_returns_and_refunds.sql
+├── V17__create_invoices.sql
+└── V18__create_auth_tokens.sql
+
+
+This migration sequence is provisional until we finalize the ER diagram, foreign keys and database constraints.
+6. Testing folder structure
+src/test/java/com/laptophub/
+├── architecture/
+│   └── ModuleArchitectureTest.java
+├── config/
+├── security/
+├── auth/
+├── user/
+├── address/
+├── product/
+├── category/
+├── brand/
+├── inventory/
+├── cart/
+├── order/
+├── payment/
+├── delivery/
+├── review/
+├── notification/
+├── warranty/
+├── returns/
+├── invoice/
+├── report/
+├── audit/
+└── integration/
+
+
+7. Module dependencies
+Modules communicate through public module interfaces and application events, rather than directly accessing other modules' internal repositories.
+8. Development order
+Phase	Implementation
+01	Project initialization and health check
+02	Common, configuration and exceptions
+03	Authentication and security
+04	User and address
+05	Category and brand
+06	Product and search
+07	Inventory
+08	Shopping cart
+09	Delivery fee calculation
+10	Checkout, order and COD payment
+11	Delivery and tracking
+12	Reviews and notifications
+13	Warranty, returns and refunds
+14	Invoice
+15	Dashboard and reports
+16	Architecture validation and deployment
+
+Implement automated tests and audit logging throughout these phases
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+optimizzation 
+
+
+Spring Boot Optimization – LaptopHub
+For LaptopHub, we should build a high-performance, secure, scalable and maintainable Spring Boot backend from the beginning.
+
+Pagination is one optimization technique, but there are many others involving database queries, caching, API design, memory management, concurrency, security and transaction management.
+
+We can include the following techniques in our Modular Monolith Architecture.
+1. Database and query optimization
+Technique	Purpose	Priority
+Pagination	Load records page by page	Essential
+Sorting	Sort products, orders and reports	Essential
+Filtering	Retrieve only matching records	Essential
+Database indexing	Improve query performance	Essential
+DTO projections	Retrieve only required columns	Essential
+Lazy loading	Avoid unnecessary related data loading	Essential
+N+1 query prevention	Avoid excessive database queries	Essential
+Connection pooling	Reuse database connections	Essential
+Batch processing	Process multiple records efficiently	High
+Query optimization	Reduce expensive SQL operations	Essential
+Keyset pagination	Improve large dataset pagination	Advanced
+Full-text search	Improve product search	High
+Optimistic locking	Prevent conflicting updates	High
+Pessimistic locking	Protect concurrent stock operations	Essential
+Database constraints	Ensure data integrity	Essential
+Query execution analysis	Identify slow database queries	High
+
+2. API optimization
+Technique	Purpose
+DTOs	Return only necessary information
+API versioning	Maintain API compatibility
+Response compression	Reduce network payload size
+Request validation	Reject invalid requests early
+Response caching	Avoid repeated calculations
+ETag	Avoid transferring unchanged resources
+Rate limiting	Prevent excessive API requests
+Idempotency	Prevent duplicate order creation
+Request size limits	Prevent oversized requests
+API timeouts	Prevent indefinitely running requests
+Standard error responses	Maintain consistent error handling
+Maximum page size	Prevent excessively large queries
+
+3. Caching optimization
+Technology / technique	Purpose
+Spring Cache	Caching abstraction
+Caffeine Cache	Fast local, in-memory caching
+Redis	Distributed caching when required
+@Cacheable	Cache method results
+@CacheEvict	Remove outdated cache entries
+@CachePut	Update cached results
+TTL	Automatically expire cached data
+Cache invalidation	Prevent outdated information
+Maximum cache size	Control memory usage
+
+For LaptopHub, I recommend starting with Caffeine, and introducing Redis only when distributed caching becomes necessary.
+4. Spring Data JPA and Hibernate optimization
+Technique	Purpose
+@Transactional(readOnly = true)	Optimize suitable read-only operations
+FetchType.LAZY	Load relationships only when required
+@EntityGraph	Control relationship fetching
+JOIN FETCH	Fetch required related entities efficiently
+@BatchSize	Reduce relationship-loading queries
+JpaSpecificationExecutor	Dynamic search and filtering
+Interface projections	Retrieve selected database fields
+Constructor projections	Retrieve lightweight DTO objects
+JDBC batching	Improve bulk insert and update performance
+Dirty checking	Track entity modifications
+@Version	Optimistic locking
+Disable Open Session in View	Control database access within service boundaries
+Bulk update queries	Update multiple records efficiently
+
+Spring Data JPA provides built-in support for pagination, scrolling, sorting and entity graphs. 
+Home+1
+
+5. Pagination strategies
+Not every API should use the same pagination method.
+Offset pagination — Page<T>
+Best for product catalogues and admin dashboards1
+
+
+2
+
+
+3
+
+
+4
+
+
+5
+
+
+6
+
+
+7
+
+
+8
+
+
+9
+
+
+10
+
+
+11
+
+
+12
+
+
+13
+
+
+14
+
+
+15
+
+
+16
+
+
+17
+
+
+18
+
+
+19
+
+
+20
+
+
+
+1
+2
+
+3
+4
+
+Supports page numbers and total record counts.
+Slice pagination — Slice<T>
+Best for notifications, reviews and load-more interfaces1
+2
+3
+4
+5
+6
+
+Checks whether more records exist without requiring a total count query.
+Keyset / cursor pagination
+Best for large audit logs and transaction histories101
+102
+103
+104
+105
+106
+
+Continues from the last sorting key instead of skipping a large number of rows.
+
+Keyset pagination is particularly useful for large datasets with suitable indexes and stable ordering. 
+Home+1
+
+6. Search and filtering optimization
+Technique	LaptopHub usage
+Dynamic JPA Specifications	Combine multiple laptop filters
+PostgreSQL full-text search	Search product descriptions
+pg_trgm	Partial matching and typo-tolerant search
+GIN indexes	Accelerate supported text searches
+Composite indexes	Brand, category and price filters
+Search suggestions	Laptop search autocomplete
+Result limiting	Restrict large search responses
+Search caching	Cache frequently requested searches
+
+PostgreSQL supports both full-text search and trigram-based similarity searches. We can use these before introducing Elasticsearch. 
+PostgreSQL+1
+
+7. Transaction and concurrency optimization
+Especially important because LaptopHub sells physical products with limited stock.
+Technique	Purpose
+@Transactional	Maintain consistent operations
+Optimistic locking	Prevent lost updates
+Pessimistic locking	Protect selected concurrent operations
+Atomic SQL updates	Safely update stock quantities
+Transaction rollback	Recover from failed operations
+Transaction isolation	Control concurrent database access
+Short-lived transactions	Reduce database locking duration
+Idempotency keys	Prevent duplicate orders
+Unique constraints	Prevent duplicate database records
+Deadlock retry	Recover from eligible transient conflicts
+Transactional outbox	Reliably process events after commits
+
+Example: Preventing overselling
+Whichever customer successfully reserves the last laptop first receives the order. The other request must be rejected safely.
+8. Asynchronous processing
+Technology	Usage
+@Async	Background operations
+@Scheduled	Scheduled tasks
+CompletableFuture	Suitable parallel operations
+ThreadPoolTaskExecutor	Manage background threads
+Java virtual threads	Improve suitable I/O-bound concurrency
+ApplicationEventPublisher	Internal module communication
+@TransactionalEventListener	Process events after transaction commits
+Spring Modulith Events	Reliable modular event processing when configured
+Spring Batch	Large-volume data processing
+
+Use asynchronous processing for email notifications, report generation, invoice PDF generation, low-stock alerts and expired stock reservation cleanup.
+
+Do not make essential stock reservation or order consistency depend on an unreliable background task.
+9. Security optimization
+Technique	Implementation
+Authentication	Spring Security + JWT
+Authorization	Role-Based Access Control
+Method-level security	@PreAuthorize
+Password hashing	BCrypt or Argon2id
+Access token expiration	Short-lived JWT
+Refresh token rotation	Secure session renewal
+Token revocation	Logout and compromised session handling
+Rate limiting	Bucket4j or equivalent
+Input validation	Jakarta Bean Validation
+SQL injection prevention	Parameterized queries
+CORS configuration	Allowed frontend origins
+HTTPS	Encrypted communication
+Ownership validation	Protect customer orders and addresses
+Secrets management	Environment variables or secret manager
+Audit logging	Record important operations
+Dependency scanning	Identify vulnerable libraries
+
+10. Image and file optimization
+LaptopHub will contain many laptop product images.
+Technique	Purpose
+Object storage	Store images outside PostgreSQL
+CDN	Deliver images efficiently
+WebP / AVIF	Reduce image size
+Image compression	Reduce bandwidth
+Thumbnail generation	Optimize catalogue images
+File size validation	Prevent large uploads
+File type validation	Reject unsupported files
+Multipart limits	Control upload request sizes
+Presigned URLs	Controlled direct file transfers
+
+Store image URLs or object-storage keys in PostgreSQL rather than large image binaries unless there is a specific reason to do otherwise.
+11. Monitoring and observability
+Technology	Purpose
+Spring Boot Actuator	Application monitoring
+Micrometer	Application metrics
+Prometheus	Metrics collection
+Grafana	Monitoring dashboards
+SLF4J	Logging interface
+Logback	Logging implementation
+Structured JSON logging	Searchable logs
+Correlation ID	Track requests
+Slow query logging	Identify database bottlenecks
+OpenTelemetry	Distributed tracing when needed
+Health checks	Check application availability
+JVM metrics	Monitor memory and garbage collection
+HikariCP metrics	Monitor database connection usage
+
+Spring Boot Actuator and Micrometer support application, JVM, cache and database connection pool metrics. 
+Home
+
+12. Application configuration optimization
+Example starting configuration for application.yml:
+spring:
+  application:
+    name: laptophub
+
+  datasource:
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    open-in-view: false
+    show-sql: false
+
+    hibernate:
+      ddl-auto: validate
+
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 25
+        order_inserts: true
+        order_updates: true
+
+  data:
+    web:
+      pageable:
+        default-page-size: 20
+        max-page-size: 100
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 20MB
+
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=10m
+
+  flyway:
+    enabled: true
+
+server:
+  port: 8080
+
+  compression:
+    enabled: true
+    min-response-size: 2048
+    mime-types:
+      - application/json
+      - text/html
+      - text/plain
+      - text/css
+      - application/javascript
+
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: never
+
+
+These are proposed initial settings, not benchmarked optimal values. Pool sizes, caching limits, upload limits and timeouts must be adjusted according to actual workload. The configuration also requires the corresponding dependencies, and management endpoints should be properly secured.
+13. Testing and code quality
+Technology	Purpose
+JUnit	Unit testing
+Mockito	Dependency mocking
+MockMvc	Controller testing
+Testcontainers	Real PostgreSQL integration testing
+@DataJpaTest	Repository testing
+@SpringBootTest	Application integration testing
+ArchUnit	Architecture rule validation
+Spring Modulith Test	Module boundary testing
+JaCoCo	Code coverage
+SonarQube	Code quality analysis
+Checkstyle	Coding standards
+SpotBugs	Detect potential Java bugs
+k6	API load testing
+Apache JMeter	Performance testing
+GitHub Actions	Automated CI/CD checks
+
+14. Advanced scalability techniques
+These should be introduced only when the application actually needs them.
+Technique	When needed
+Redis	Shared caching across instances
+Elasticsearch	Complex, large-scale product search
+RabbitMQ	External asynchronous messaging
+Kafka	Large-scale event streaming
+Database read replicas	Heavy database read traffic
+Database partitioning	Very large tables
+Materialized views	Expensive dashboard queries
+Load balancing	Multiple backend instances
+Horizontal scaling	Increased concurrent users
+Resilience4j	External service resilience
+GraalVM native images	Startup and memory optimization where beneficial
+Kubernetes	Complex container orchestration
+
+We can scale a modular monolith horizontally without converting it into microservices.
+15. Optimization by LaptopHub module
+Module	Recommended optimization
+Authentication	Rate limiting, password hashing, token rotation
+User	DTO projections, pagination, indexes
+Address	Ownership validation, indexed queries
+Product	Pagination, filtering, caching, projections
+Category	Caffeine caching
+Brand	Caffeine caching
+Inventory	Atomic updates, locking, transactions
+Cart	Efficient queries, unique constraints
+Order	Idempotency, transactions, pagination
+Payment	Atomic updates, duplicate prevention
+Delivery	Indexed queries, pagination
+Review	Slice pagination, rating aggregation
+Notification	Async processing, event handling
+Warranty	Indexed queries, pagination
+Returns	Transaction management
+Invoice	Background PDF generation
+Report	Aggregation queries, caching
+Audit	Keyset pagination, append-only records
+
+
+
+
+
+LaptopHub role permissions
+Operation	  Guest	Customer	Admin	Delivery Staff
+Browse laptops	✓	✓	✓	—
+Search products	✓	✓	✓	—
+Manage cart	—	✓	—	—
+Place order	—	✓	—	—
+View own orders	—	✓	—	—
+Manage products	—	—	✓	—
+Manage inventory	—	—	✓	—
+View all orders	—	—	✓	—
+View assigned deliveries	—	—	✓	✓
+Confirm COD collection	—	—	—	✓
+View reports	—	—	✓	—
+View audit logs	—	—	✓	—

@@ -1,0 +1,126 @@
+Overall project progress8%
+
+4 of 53 tasks
+
+
+
+Phase 01 — Requirement analysis3/4 completed[x] Requirement gathering
+[x] Business scope definition
+[x] SRS documentation
+[ ] Finalize remaining business rules
+
+Phase 02 — System design1/6 completed[x] Draft UML diagrams
+[ ] Review system architecture
+[ ] Finalize ER diagram
+[ ] Finalize database schema
+[ ] API endpoint documentation
+[ ] UI/UX design
+
+Phase 03 — Project initialization0/6 completed[ ] Create GitHub repositories
+[ ] Initialize Spring Boot
+[ ] Initialize React
+[ ] Configure local PostgreSQL
+[ ] Configure Flyway migrations
+[ ] Create health check API
+
+Phase 04 — Backend development0/15 completed[ ] Authentication and authorization
+[ ] User and address management
+[ ] Category and brand management
+[ ] Laptop management
+[ ] Inventory management
+[ ] Search and filtering
+[ ] Shopping cart
+[ ] Checkout and order management
+[ ] COD payment management
+[ ] Delivery management
+[ ] Reviews and ratings
+[ ] Notifications
+[ ] Warranty and returns
+[ ] Dashboard and reports
+[ ] Audit logging
+
+Phase 05 — Frontend development0/9 completed[ ] Customer home page
+[ ] Registration and login
+[ ] Laptop catalogue
+[ ] Product details
+[ ] Shopping cart
+[ ] Checkout
+[ ] Customer order tracking
+[ ] Admin dashboard
+[ ] Delivery staff dashboard
+
+Phase 06 — Testing0/7 completed[ ] Unit testing
+[ ] Integration testing
+[ ] PostgreSQL testing
+[ ] Postman API testing
+[ ] Security testing
+[ ] Concurrency and stock testing
+[ ] End-to-end testing
+
+Phase 07 — Deployment0/6 completed[ ] Docker configuration
+[ ] GitHub Actions CI/CD
+[ ] Database hosting
+[ ] Backend deployment
+[ ] Frontend deployment
+[ ] Backup and monitoring
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Optimization implementation0%
+
+0/46 completed
+
+
+
+Database & JPA0 of 12
+API & performance0 of 9[ ] API versioning
+[ ] Request and response DTOs
+[ ] Request validation
+[ ] Response compression
+[ ] Maximum page size
+[ ] Rate limiting
+[ ] Idempotency keys
+[ ] Global exception handling
+[ ] API documentation
+
+Caching & processing0 of 6[ ] Spring Cache + Caffeine
+[ ] Cache invalidation and TTL
+[ ] Async processing
+[ ] Scheduled tasks
+[ ] Application events
+[ ] Reliable transactional event processing
+
+Concurrency & security0 of 9[ ] Transaction management
+[ ] Optimistic locking
+[ ] Atomic stock reservation
+[ ] JWT authentication
+[ ] Refresh token management
+[ ] Role-based authorization
+[ ] Resource ownership validation
+[ ] Secure password hashing
+[ ] Secrets management
+
+Monitoring & quality0 of 10[ ] Spring Boot Actuator
+[ ] Micrometer metrics
+[ ] Structured logging
+[ ] Request correlation IDs
+[ ] Unit testing
+[ ] PostgreSQL integration testing
+[ ] Architecture testing
+[ ] Code coverage
+[ ] Load testing
+[ ] GitHub Actions CI/CD
+
+BackEnd Folder Sturcte 
+
