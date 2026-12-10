@@ -1,0 +1,34 @@
+package com.laptophub.laptophub_backend.enums;
+
+public enum ErrorCode {
+
+    // General errors
+    BAD_REQUEST,
+    RESOURCE_NOT_FOUND,
+    CONFLICT,
+    BUSINESS_RULE_VIOLATION,
+    INTERNAL_SERVER_ERROR,
+
+    // Validation errors
+    VALIDATION_FAILED,
+    CONSTRAINT_VIOLATION,
+    INVALID_REQUEST_BODY,
+    MISSING_PARAMETER,
+    INVALID_PARAMETER_TYPE,
+
+    // HTTP errors
+    ENDPOINT_NOT_FOUND,
+    METHOD_NOT_ALLOWED,
+    UNSUPPORTED_MEDIA_TYPE,
+
+    // Database errors
+    DATA_INTEGRITY_VIOLATION,
+    CONCURRENT_MODIFICATION,
+
+    // Pagination errors
+    INVALID_PAGE_NUMBER,
+    INVALID_PAGE_SIZE,
+    INVALID_PAGE_OFFSET,
+    INVALID_SORT_FIELD,
+    INVALID_SORT_DIRECTION
+}
