@@ -119,9 +119,81 @@ public class SecurityConfig {
                             api + "/auth/email/verify", api + "/auth/password/forgot",
                             api + "/auth/password/reset").permitAll();
                     auth.requestMatchers(HttpMethod.POST,
+                            ApiConstants.API_VERSION + "/users/me/change-password",
+                            ApiConstants.API_VERSION + "/users/me/email/change-request",
+                            ApiConstants.API_VERSION + "/users/me/email/confirm-change",
+                            ApiConstants.API_VERSION + "/users/me/phone/change-request",
+                            ApiConstants.API_VERSION + "/users/me/phone/confirm-change"
+                    ).hasAnyRole("CUSTOMER", "ADMIN", "DELIVERY_STAFF");
+                    auth.requestMatchers(HttpMethod.GET,
+                            ApiConstants.API_VERSION + "/locations/provinces",
+                            ApiConstants.API_VERSION + "/locations/districts",
+                            ApiConstants.API_VERSION + "/locations/provinces/*/districts"
+                    ).permitAll();
+                    auth.requestMatchers(HttpMethod.POST,
                             api + "/auth/logout", api + "/auth/logout-all",
                             api + "/auth/email/request-verification", api + "/auth/phone/request-otp",
                             api + "/auth/phone/verify").authenticated();
+                    auth.requestMatchers(
+                            HttpMethod.GET,
+                            api + "/users/me"
+                    ).hasAnyRole(
+                            "CUSTOMER",
+                            "ADMIN",
+                            "DELIVERY_STAFF"
+                    );
+                    auth.requestMatchers(HttpMethod.GET,
+                            ApiConstants.API_VERSION + "/addresses",
+                            ApiConstants.API_VERSION + "/addresses/*").hasRole("CUSTOMER");
+                    // ========================================
+// ADMINISTRATOR USER MANAGEMENT
+// ========================================
+
+                    auth.requestMatchers(
+                            HttpMethod.GET,
+
+                            ApiConstants.API_VERSION
+                                    + "/admin/users",
+
+                            ApiConstants.API_VERSION
+                                    + "/admin/users/*"
+
+                    ).hasRole("ADMIN");
+
+                    auth.requestMatchers(
+                            HttpMethod.POST,
+
+                            ApiConstants.API_VERSION
+                                    + "/admin/users/delivery-staff"
+
+                    ).hasRole("ADMIN");
+
+                    auth.requestMatchers(
+                            HttpMethod.PATCH,
+
+                            ApiConstants.API_VERSION
+                                    + "/admin/users/*/enable",
+
+                            ApiConstants.API_VERSION
+                                    + "/admin/users/*/disable"
+
+                    ).hasRole("ADMIN");
+                    auth.requestMatchers(HttpMethod.POST,
+                            ApiConstants.API_VERSION + "/addresses").hasRole("CUSTOMER");
+                    auth.requestMatchers(HttpMethod.PUT,
+                            ApiConstants.API_VERSION + "/addresses/*").hasRole("CUSTOMER");
+                    auth.requestMatchers(HttpMethod.DELETE,
+                            ApiConstants.API_VERSION + "/addresses/*").hasRole("CUSTOMER");
+                    auth.requestMatchers(HttpMethod.PATCH,
+                            ApiConstants.API_VERSION + "/addresses/*/default").hasRole("CUSTOMER");
+                    auth.requestMatchers(
+                            HttpMethod.PUT,
+                            api + "/users/me/profile"
+                    ).hasAnyRole(
+                            "CUSTOMER",
+                            "ADMIN",
+                            "DELIVERY_STAFF"
+                    );
                     auth.requestMatchers(HttpMethod.GET,
                             api + "/auth/email/status", api + "/auth/phone/status").authenticated();
                     if (swaggerPublic) {
