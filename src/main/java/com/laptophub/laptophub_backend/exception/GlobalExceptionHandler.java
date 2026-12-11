@@ -1,5 +1,14 @@
 package com.laptophub.laptophub_backend.exception;
+import com.laptophub.laptophub_backend.exception.RateLimitExceededException;
 
+import jakarta.servlet.http.HttpServletRequest;
+
+import org.slf4j.MDC;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import com.laptophub.laptophub_backend.constant.ApiConstants;
 import com.laptophub.laptophub_backend.dto.ErrorResponse;
 import com.laptophub.laptophub_backend.dto.FieldErrorResponse;
@@ -25,6 +34,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+
+import java.nio.file.AccessDeniedException;
 import java.util.List;
 
 @Slf4j
@@ -85,6 +96,77 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleBaseException(BaseException ex, HttpServletRequest request) {
         return buildResponse(ex.getStatus(), ex.getCode(), ex.getMessage(), request, null);
     }
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ErrorResponse> handleAccessDenied(
+
+            AccessDeniedException exception,
+
+            HttpServletRequest request
+
+    ) {
+
+        ErrorResponse response = ErrorResponse.of(
+
+                HttpStatus.FORBIDDEN.value(),
+
+                ErrorCode.ACCESS_DENIED.name(),
+
+                "You do not have permission to access this resource",
+
+                request.getRequestURI(),
+
+                MDC.get(ApiConstants.TRACE_ID_KEY)
+        );
+
+        return ResponseEntity
+
+                .status(HttpStatus.FORBIDDEN)
+
+                .header("Cache-Control", "no-store")
+
+                .body(response);
+    }
+    @ExceptionHandler(RateLimitExceededException.class)
+    public ResponseEntity<ErrorResponse> handleRateLimitExceeded(
+
+            RateLimitExceededException exception,
+
+            HttpServletRequest request
+
+    ) {
+
+        ErrorResponse response = ErrorResponse.of(
+
+                HttpStatus.TOO_MANY_REQUESTS.value(),
+
+                exception.getCode(),
+
+                exception.getMessage(),
+
+                request.getRequestURI(),
+
+                MDC.get("traceId")
+        );
+
+        return ResponseEntity
+
+                .status(HttpStatus.TOO_MANY_REQUESTS)
+
+                .header(
+                        "Retry-After",
+                        Long.toString(
+                                exception.getRetryAfterSeconds()
+                        )
+                )
+
+                .header(
+                        "Cache-Control",
+                        "no-store"
+                )
+
+                .body(response);
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleUnexpectedException(Exception ex, HttpServletRequest request) {
         // Preserve other framework HTTP statuses, e.g. 406.
