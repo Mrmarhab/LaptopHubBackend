@@ -1,41 +1,31 @@
 package com.laptophub.laptophub_backend.exception;
-import com.laptophub.laptophub_backend.exception.RateLimitExceededException;
 
 import jakarta.servlet.http.HttpServletRequest;
-
 import org.slf4j.MDC;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import com.laptophub.laptophub_backend.constant.ApiConstants;
 import com.laptophub.laptophub_backend.dto.ErrorResponse;
 import com.laptophub.laptophub_backend.dto.FieldErrorResponse;
 import com.laptophub.laptophub_backend.enums.ErrorCode;
 import jakarta.persistence.OptimisticLockException;
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
-import org.slf4j.MDC;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
-import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
-
-import java.nio.file.AccessDeniedException;
+import org.springframework.security.access.AccessDeniedException;
 import java.util.List;
 
 @Slf4j
@@ -170,6 +160,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleUnexpectedException(Exception ex, HttpServletRequest request) {
         // Preserve other framework HTTP statuses, e.g. 406.
+
         if (ex instanceof org.springframework.web.ErrorResponse frameworkError) {
             HttpStatusCode status = frameworkError.getStatusCode();
             if (status.is5xxServerError()) log.error("Framework failure. Trace ID: {}", MDC.get(ApiConstants.TRACE_ID_KEY), ex);

@@ -86,7 +86,82 @@ public class UserAccount extends BaseEntity {
 
         this.enabled = true;
     }
+    public void changeVerifiedEmail(
+            String value,
+            Instant now
+    ) {
 
+        if (!enabled) {
+            throw new IllegalStateException(
+                    "Account disabled"
+            );
+        }
+
+        String normalized = Objects.requireNonNull(value)
+                .strip()
+                .toLowerCase(Locale.ROOT);
+
+        if (normalized.isBlank()
+                || normalized.length() > 254
+                || normalized.equals(email)) {
+
+            throw new IllegalArgumentException(
+                    "Invalid email change"
+            );
+        }
+
+        this.email = normalized;
+
+        this.emailVerifiedAt =
+                Objects.requireNonNull(now);
+
+        invalidateCredentials();
+    }
+
+    public static UserAccount createDeliveryStaff(
+            String email,
+            String passwordHash,
+            String phoneNumber
+    ) {
+
+        UserAccount account = new UserAccount(
+                email,
+                passwordHash,
+                Role.DELIVERY_STAFF
+        );
+
+        account.phoneNumber =
+                Objects.requireNonNull(phoneNumber);
+
+        return account;
+    }
+    public void changeVerifiedPhone(
+            String value,
+            Instant now
+    ) {
+
+        if (!enabled) {
+            throw new IllegalStateException(
+                    "Account disabled"
+            );
+        }
+
+        if (value == null
+                || !value.matches("\\+947[0-9]{8}")
+                || value.equals(phoneNumber)) {
+
+            throw new IllegalArgumentException(
+                    "Invalid phone change"
+            );
+        }
+
+        this.phoneNumber = value;
+
+        this.phoneVerifiedAt =
+                Objects.requireNonNull(now);
+
+        invalidateCredentials();
+    }
     // Existing factory method
 
     public static UserAccount createCustomer(
